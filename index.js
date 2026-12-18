@@ -1,4 +1,5 @@
 import { blank, canMove, move, spawnTile } from './game.mjs';
+import { isSoundEnabled, setSoundEnabled, playSound } from './sound.mjs';
 
 const key = '2048-save-v1';
 const boardNode = document.querySelector('#board');
@@ -6,6 +7,17 @@ const scoreNode = document.querySelector('#score');
 const bestNode = document.querySelector('#best');
 const status = document.querySelector('#status');
 const undo = document.querySelector('#undo');
+const sound = document.querySelector('#sound');
+function renderSound() {
+  const enabled = isSoundEnabled();
+  sound.setAttribute('aria-pressed', String(enabled));
+  sound.title = enabled ? '关闭音效' : '开启音效';
+}
+sound.addEventListener('click', () => {
+  setSoundEnabled(!isSoundEnabled());
+  renderSound();
+  if (isSoundEnabled()) playSound('move');
+});
 const restartClick = document.querySelector('#new-game');
 const restart = document.querySelector('#restart');
 const cells = Array.from({ length: 16 }, () => {
@@ -67,6 +79,7 @@ function play(direction) {
   const total = score + result.points;
   state = { board: result.board, score: total, best: Math.max(total, best), previous: { board, score } };
   const reached = !board.some(tile => tile >= 2048) && state.board.includes(2048);
+  playSound(reached ? 'win' : !canMove(state.board) ? 'end' : result.points ? 'merge' : 'move');
   render(result.merged, result.index, reached ? '合成了 2048！还可以继续挑战。' : undefined);
 }
 function freshGame() {
@@ -76,6 +89,7 @@ function freshGame() {
 undo.onclick = () => {
   if (!state.previous) return;
   state = { ...state.previous, best: state.best, previous: null };
+  playSound('undo');
   render([], -1, '已撤销上一步');
 };
 restartClick.onclick = () => {
@@ -115,5 +129,6 @@ function cancelGesture(event) {
 boardNode.addEventListener('pointercancel', cancelGesture);
 boardNode.addEventListener('lostpointercapture', cancelGesture);
 
+renderSound();
 render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});

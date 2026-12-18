@@ -1,6 +1,6 @@
 const prefix = 'lsong-2048-';
-const cacheName = prefix + '1';
-const assets = ['./index.html', './index.css', './index.js', './game.mjs', './manifest.webmanifest',
+const cacheName = prefix + '2';
+const assets = ['./index.html', './index.css?v=2', './index.js?v=2', './game.mjs', './sound.mjs', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 const scope = new URL(self.registration.scope);
 const app = new URL('./index.html', scope);
