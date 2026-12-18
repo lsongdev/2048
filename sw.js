@@ -1,7 +1,7 @@
 const prefix = 'lsong-2048-';
-const cacheName = prefix + '3';
-const assets = ['./index.html', './index.css?v=3', './index.js?v=3', './game.mjs?v=3', './board-tools.mjs', './sound.mjs', './manifest.webmanifest',
-  './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const cacheName = prefix + '4';
+const assets = ['./index.html', './index.css?v=3', './index.js?v=3', './game.mjs?v=3', './board-tools.mjs', './sound.mjs', './manifest.webmanifest?v=3',
+  './icons/icon.svg?v=3', './icons/icon-180.png?v=3', './icons/icon-192.png?v=3', './icons/icon-512.png?v=3', './icons/icon-maskable-512.png?v=3'];
 const scope = new URL(self.registration.scope);
 const app = new URL('./index.html', scope);
 const allowed = new Set(assets.map(path => new URL(path, scope).href));

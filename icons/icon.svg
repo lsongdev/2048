@@ -5,15 +5,17 @@
     </linearGradient>
   </defs>
   <path fill="url(#bg)" d="M0 0h512v512H0z"/>
-  <rect x="111" y="111" width="290" height="290" rx="56" fill="#fff2d9" opacity=".21"/>
-  <g>
-    <rect x="128" y="128" width="120" height="120" rx="24" fill="#f8e2bc"/>
-    <rect x="264" y="128" width="120" height="120" rx="24" fill="#f5c879"/>
-    <rect x="128" y="264" width="120" height="120" rx="24" fill="#f4ac65"/>
-    <rect x="264" y="264" width="120" height="120" rx="24" fill="#e78152"/>
-  </g>
-  <g fill="#542615" font-family="system-ui,sans-serif" font-size="76" font-weight="850" text-anchor="middle">
-    <text x="188" y="216">2</text><text x="324" y="216">0</text>
-    <text x="188" y="352">4</text><text x="324" y="352">8</text>
-  </g>
+<g transform="translate(256 256) scale(1) translate(-256 -256)">
+<rect x="52" y="52" width="408" height="408" rx="72" fill="#fff2d9" opacity=".21"/>
+<rect x="72" y="72" width="174" height="174" rx="32" fill="#f8e2bc"/>
+<rect x="266" y="72" width="174" height="174" rx="32" fill="#f5c879"/>
+<rect x="72" y="266" width="174" height="174" rx="32" fill="#f4ac65"/>
+<rect x="266" y="266" width="174" height="174" rx="32" fill="#e78152"/>
+<g fill="#542615" font-family="system-ui,sans-serif" font-size="112" font-weight="850" text-anchor="middle">
+<text x="159" y="198">2</text>
+<text x="353" y="198">0</text>
+<text x="159" y="392">4</text>
+<text x="353" y="392">8</text>
+</g>
+</g>
 </svg>
