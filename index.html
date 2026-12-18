@@ -1,28 +1,51 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=0.7, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#211b1a" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="滑动数字方块，合成 2048。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="2048">
   <title>2048</title>
-  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./index.css">
+  <script type="module" src="./index.js"></script>
 </head>
-
 <body>
-
-  <div class="container">
-    <div class="info">
-      <h1>2048</h1>
-      <div class="score-container">
-        <div class="score-title">score</div>
-        <span id="score">0</span>
+  <main class="game" aria-labelledby="game-title">
+    <header class="top">
+      <h1 id="game-title">2048<span>.</span></h1>
+      <div class="scores">
+        <div class="score"><span>得分</span><output id="score">0</output></div>
+        <div class="score"><span>最高</span><output id="best">0</output></div>
+      </div>
+    </header>
+    <div class="toolbar">
+      <span class="goal">把相同数字合成 <strong>2048</strong></span>
+      <div class="actions">
+        <button id="undo" type="button" disabled aria-label="撤销一步" title="撤销一步">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5 5 0 0 1 0 10h-2"/></svg>
+        </button>
+        <button id="new-game" class="primary" type="button">新局</button>
       </div>
     </div>
-    <span id="result">Join the numbers and get to the <b>2048</b> tile!</span>
-    <div id="board" class="grid"></div>
-  </div>
-
+    <div class="board" id="board" role="group" aria-label="棋盘，使用方向键或滑动"></div>
+    <p id="status" role="status" class="status">滑动棋盘，或按方向键</p>
+  </main>
+  <dialog id="restart">
+    <form method="dialog">
+      <h2>开始新局？</h2>
+      <p>当前棋盘会重置，最高分仍然保留。</p>
+      <div class="actions dialog-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button class="primary" value="restart">开始</button>
+      </div>
+    </form>
+  </dialog>
 </body>
-<script src="http://lsong.org/finger.js/finger.js"></script>
-<script src="index.js" charset="utf-8"></script>
 </html>
