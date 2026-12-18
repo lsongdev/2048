@@ -1,4 +1,5 @@
-import { blank, canMove, move, spawnTile } from './game.mjs';
+import { blank, canMove, move, spawnTile } from './game.mjs?v=3';
+import { hintDirection, shuffleBoard } from './board-tools.mjs';
 import { isSoundEnabled, setSoundEnabled, playSound } from './sound.mjs';
 
 const key = '2048-save-v1';
@@ -8,6 +9,8 @@ const bestNode = document.querySelector('#best');
 const status = document.querySelector('#status');
 const undo = document.querySelector('#undo');
 const sound = document.querySelector('#sound');
+const shuffle = document.querySelector('#shuffle');
+const hint = document.querySelector('#hint');
 function renderSound() {
   const enabled = isSoundEnabled();
   sound.setAttribute('aria-pressed', String(enabled));
@@ -53,8 +56,8 @@ function render(merged = [], spawned = -1, message) {
   bestNode.value = best;
   undo.disabled = !previous;
   const terminal = !canMove(board);
-  status.textContent = terminal ? '没有可用的移动了 · 撤销或开始新局' :
-    message ?? '滑动棋盘，或按方向键';
+  hint.disabled = terminal;
+  status.textContent = message ?? (terminal ? '没有可用的移动了 · 可打乱、撤销或开新局' : '滑动棋盘，或按方向键');
   cells.forEach((cell, i) => {
     const tile = board[i];
     cell.textContent = tile || '';
@@ -92,6 +95,22 @@ undo.onclick = () => {
   playSound('undo');
   render([], -1, '已撤销上一步');
 };
+shuffle.addEventListener('click', () => {
+  const { board, score } = state;
+  const next = shuffleBoard(board);
+  if (!next) {
+    render([], -1, '这次没找到可移动的排法，再试一次');
+    return;
+  }
+  state = { ...state, board: next, previous: { board, score } };
+  playSound('undo');
+  render([], -1, '已打乱 · 数字和积分不变');
+});
+const directionNames = { left: '← 左', right: '右 →', up: '↑ 上', down: '↓ 下' };
+hint.addEventListener('click', () => {
+  const direction = hintDirection(state.board);
+  if (direction) status.textContent = '建议往' + directionNames[direction] + '滑';
+});
 restartClick.onclick = () => {
   if (!canMove(state.board)) freshGame();
   else {
